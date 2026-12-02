@@ -2287,6 +2287,69 @@
   @media (max-width: 680px) { .jr-widget { right: 14px; bottom: 14px; } .jr-panel { height: min(560px, calc(100dvh - 82px)); } .jr-launcher { min-height: 48px; } }
   @media (prefers-reduced-motion: reduce) { .jr-panel.is-open { animation: none; } }
 
+
+
+/* Natal: campanha sazonal discreta, mantendo a identidade editorial do Studio */
+.holiday-banner {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: min(calc(100% - 32px), 1120px);
+  margin: 18px auto 0;
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+  border: 1px solid rgba(215,181,106,.32);
+  border-radius: 18px;
+  background: linear-gradient(105deg, #182b22 0%, #141713 58%, #30201e 100%);
+  box-shadow: 0 14px 42px rgba(0,0,0,.2);
+}
+.holiday-banner::before,
+.holiday-banner::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  right: 18%;
+  top: -100px;
+  width: 150px;
+  height: 150px;
+  border: 1px solid rgba(234,214,173,.15);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.holiday-banner::after { right: 14%; top: -112px; width: 174px; height: 174px; }
+.holiday-copy { min-width: 0; }
+.holiday-kicker {
+  display: block;
+  margin-bottom: 5px;
+  color: #ead6ad;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+.holiday-copy p { color: #f5f1e8; font-size: 14px; line-height: 1.45; }
+.holiday-action {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #ead6ad;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .04em;
+}
+.holiday-action span { color: #d7b56a; font-size: 16px; }
+.holiday-action:focus-visible { outline: 2px solid #ead6ad; outline-offset: 5px; border-radius: 4px; }
+@media (max-width: 620px) {
+  .holiday-banner { align-items: flex-start; flex-direction: column; gap: 10px; margin-top: 12px; padding: 16px 18px; }
+  .holiday-copy p { font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .holiday-banner, .holiday-action { scroll-behavior: auto; }
+}
 </style>
 <style id="four-results-overrides">
 :root {
@@ -2511,6 +2574,15 @@
 </header>
 
 <main>
+  <aside class="holiday-banner" aria-label="Atendimento especial de Natal">
+    <div class="holiday-copy">
+      <span class="holiday-kicker">Natal no Studio Joice Sousa</span>
+      <p>Um novo visual para celebrar as festas, com uma técnica escolhida para o seu cabelo.</p>
+    </div>
+    <a class="holiday-action" href="#agendar">Planejar minha avaliação <span aria-hidden="true">↗</span></a>
+  </aside>
+
+
 
   <!-- HERO -->
 
