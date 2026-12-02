@@ -2287,6 +2287,65 @@
   @media (max-width: 680px) { .jr-widget { right: 14px; bottom: 14px; } .jr-panel { height: min(560px, calc(100dvh - 82px)); } .jr-launcher { min-height: 48px; } }
   @media (prefers-reduced-motion: reduce) { .jr-panel.is-open { animation: none; } }
 
+
+
+/* Seasonal campaign: quiet holiday accent that preserves the Studio identity */
+.seasonal-note {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: min(calc(100% - 32px), 1120px);
+  margin: 18px auto 0;
+  padding: 18px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+  border: 1px solid rgba(215,181,106,.28);
+  border-radius: 18px;
+  background: linear-gradient(105deg, rgba(23,43,34,.92), rgba(19,19,16,.96) 58%, rgba(63,31,30,.56));
+  box-shadow: 0 14px 42px rgba(0,0,0,.18);
+}
+.seasonal-note::before,
+.seasonal-note::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 130px;
+  height: 130px;
+  border: 1px solid rgba(215,181,106,.12);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.seasonal-note::before { right: 18%; top: -95px; }
+.seasonal-note::after { right: 14%; top: -105px; width: 150px; height: 150px; }
+.seasonal-note-copy { min-width: 0; }
+.seasonal-note-kicker {
+  display: block;
+  margin-bottom: 4px;
+  color: #ead6ad;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .17em;
+  text-transform: uppercase;
+}
+.seasonal-note p { color: #f5f1e8; font-size: 14px; line-height: 1.45; }
+.seasonal-note a {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #ead6ad;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .04em;
+}
+.seasonal-note a span { color: #d7b56a; font-size: 16px; }
+.seasonal-note a:focus-visible { outline: 2px solid #ead6ad; outline-offset: 5px; border-radius: 4px; }
+@media (max-width: 620px) {
+  .seasonal-note { align-items: flex-start; flex-direction: column; gap: 10px; margin-top: 12px; padding: 16px 18px; }
+  .seasonal-note p { font-size: 13px; }
+}
 </style>
 <style id="four-results-overrides">
 :root {
@@ -2511,6 +2570,15 @@
 </header>
 
 <main>
+  <aside class="seasonal-note" aria-label="Atendimento de fim de ano">
+    <div class="seasonal-note-copy">
+      <span class="seasonal-note-kicker">Festas de fim de ano</span>
+      <p>Seu novo visual começa com uma avaliação pensada para o seu cabelo.</p>
+    </div>
+    <a href="#agendar">Conversar sobre minha avaliação <span aria-hidden="true">↗</span></a>
+  </aside>
+
+
 
   <!-- HERO -->
 
